@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/github/refresh", "schedule": "17 3 * * *" }]
+  "crons": [
+    {
+      "path": "/github/refresh",
+      "schedule": "17 3 * * *"
+    }
+  ],
+  "ignoreCommand": "git diff --quiet \"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\" HEAD -- . ':(exclude)*.md' ':(exclude)docs' ':(exclude)LICENSE' ':(exclude).gitignore' ':(exclude).github' ':(exclude).claude'"
 }
